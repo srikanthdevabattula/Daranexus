@@ -29,9 +29,9 @@ const WorkspaceScene = dynamic(
     loading: () => (
       <div
         className="
-          flex h-[350px] w-full
+          flex h-[320px] w-full
           items-center justify-center
-          md:h-[520px] lg:h-[580px]
+          md:h-[450px] lg:h-[min(480px,58vh)] xl:h-[min(600px,64vh)]
         "
       >
         <div
@@ -89,7 +89,7 @@ export default function EngineeringExcellence() {
       aria-labelledby="engineering-excellence-heading"
       className="
         relative isolate overflow-hidden
-        bg-background py-24 md:py-32
+        bg-background py-20 md:py-24 xl:py-32
       "
     >
       {/* =====================================

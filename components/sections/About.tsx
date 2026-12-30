@@ -130,7 +130,7 @@ export default function About() {
       className="
         relative isolate overflow-hidden
         bg-background-secondary
-        py-24 md:py-32
+        py-20 md:py-24 xl:py-32
       "
     >
       {/* Subtle background lighting */}
@@ -186,22 +186,20 @@ export default function About() {
             <div
               className="
                 group relative
-                aspect-[4/4.5]
+                aspect-[4/3.6]
+                max-h-[440px]
                 overflow-hidden
                 rounded-[24px]
                 bg-white
                 shadow-[0_20px_60px_rgba(41,35,108,0.08)]
+                xl:aspect-[4/4.3] xl:max-h-none
               "
             >
               <Image
                 src="/images/about/team.jpg"
                 alt="Software engineers collaborating in a modern workspace"
                 fill
-                sizes="
-                  (max-width: 768px) 90vw,
-                  (max-width: 1200px) 45vw,
-                  520px
-                "
+                sizes="(max-width: 768px) 90vw, (max-width: 1200px) 45vw, 520px"
                 className="
                   object-cover
                   transition-transform
@@ -356,7 +354,7 @@ export default function About() {
               id="about-heading"
               className="
                 mt-6 font-heading
-                text-[clamp(40px,4.5vw,68px)]
+                text-[clamp(32px,3.8vw,64px)]
                 font-extrabold
                 leading-[1.2]
                 tracking-[-0.045em]

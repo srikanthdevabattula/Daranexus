@@ -338,7 +338,7 @@ export default function Careers() {
       className="
         relative isolate overflow-hidden
         bg-background-secondary
-        py-24 md:py-32
+        py-20 md:py-24 xl:py-32
       "
     >
       {/* Background decoration */}
@@ -378,12 +378,13 @@ export default function Careers() {
           }}
           className="
             relative isolate
-            min-h-[420px]
+            min-h-[380px]
             overflow-hidden
             rounded-[28px]
             bg-accent
-            sm:min-h-[460px]
-            lg:min-h-[540px]
+            sm:min-h-[420px]
+            lg:min-h-[clamp(380px,56vh,480px)]
+            xl:min-h-[540px]
             lg:rounded-[36px]
           "
         >
@@ -402,10 +403,7 @@ export default function Careers() {
               src="/images/careers/workplace.jpg"
               alt="Modern collaborative technology workplace"
               fill
-              sizes="
-                (max-width: 768px) 100vw,
-                1200px
-              "
+              sizes="(max-width: 768px) 100vw, 1200px"
               className="object-cover"
             />
           </motion.div>
@@ -438,13 +436,15 @@ export default function Careers() {
           <div
             className="
               relative flex
-              min-h-[420px]
+              min-h-[380px]
               flex-col justify-end
-              p-7 text-white
-              sm:min-h-[460px]
-              sm:p-10
-              lg:min-h-[540px]
-              lg:p-14
+              p-6 text-white
+              sm:min-h-[420px]
+              sm:p-9
+              lg:min-h-[clamp(380px,56vh,480px)]
+              lg:p-11
+              xl:min-h-[540px]
+              xl:p-14
             "
           >
             <div
@@ -486,7 +486,7 @@ export default function Careers() {
               <h3
                 className="
                   mt-4 font-heading
-                  text-[clamp(32px,4vw,56px)]
+                  text-[clamp(28px,3.5vw,52px)]
                   font-extrabold
                   leading-[1.2]
                   tracking-[-0.04em]
@@ -719,10 +719,7 @@ export default function Careers() {
                         src={pathway.image}
                         alt={pathway.imageAlt}
                         fill
-                        sizes="
-                          (max-width: 768px) 90vw,
-                          50vw
-                        "
+                        sizes="(max-width: 768px) 90vw, 50vw"
                         className="
                           object-cover
                           transition-transform

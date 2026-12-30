@@ -277,7 +277,7 @@ export default function Contact() {
       className="
         contact-section
         relative isolate overflow-hidden
-        py-24 md:py-32
+        py-20 md:py-24 xl:py-32
         text-white
       "
     >
@@ -361,13 +361,14 @@ export default function Contact() {
         <div
           className="
             grid items-start
-            gap-10
+            gap-y-10
             lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]
-            lg:gap-14
+            lg:grid-rows-[auto_1fr]
+            lg:gap-x-14 lg:gap-y-0
           "
         >
           {/* ===================================
-              LEFT — HEADER & COMPANY INFORMATION
+              1 — HEADER (Top on mobile & desktop left)
           ==================================== */}
 
           <motion.div
@@ -380,7 +381,7 @@ export default function Contact() {
               once: true,
               amount: 0.15,
             }}
-            className="min-w-0"
+            className="order-1 min-w-0 lg:col-start-1 lg:row-start-1"
           >
             <div className="flex items-center gap-3">
               <span className="h-px w-10 bg-sky-300" />
@@ -433,12 +434,33 @@ export default function Contact() {
               Our team is here to help you
               engineer excellence.
             </p>
+          </motion.div>
 
+          {/* ===================================
+              3 — COMPANY INFORMATION & MAP
+              (Below form on mobile/tablet, below header on desktop)
+          ==================================== */}
+
+          <motion.div
+            variants={revealVariants}
+            initial={
+              reducedMotion ? false : "hidden"
+            }
+            whileInView="visible"
+            viewport={{
+              once: true,
+              amount: 0.15,
+            }}
+            className="
+              order-3 min-w-0
+              lg:col-start-1 lg:row-start-2 lg:mt-8
+            "
+          >
             {/* Company information */}
 
             <div
               className="
-                mt-8 divide-y
+                divide-y
                 divide-white/10
                 border-y border-white/10
               "
@@ -906,7 +928,8 @@ export default function Contact() {
           </motion.div>
 
           {/* ===================================
-              RIGHT — INQUIRY FORM
+              2 — INQUIRY FORM
+              (Below title on mobile/tablet, right column on desktop)
           ==================================== */}
 
           <motion.div
@@ -922,10 +945,11 @@ export default function Contact() {
             }}
             className="
               contact-glass-panel
-              relative min-w-0
+              order-2 relative min-w-0
               overflow-hidden
               rounded-[30px]
-              p-6 sm:p-8 lg:p-10
+              p-6 sm:p-8 lg:col-start-2
+              lg:row-span-2 lg:row-start-1 lg:p-10
             "
           >
             {/* Form ambient lighting */}

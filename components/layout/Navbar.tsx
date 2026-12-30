@@ -106,7 +106,7 @@ export default function Navbar() {
             className="object-contain"
           />
 
-          <span className="font-heading text-xl font-bold tracking-tight text-primary">
+          <span className="font-heading text-xl font-extrabold tracking-tight text-primary">
             DARA{" "}
             <span className="text-foreground">NEXUS</span>
           </span>

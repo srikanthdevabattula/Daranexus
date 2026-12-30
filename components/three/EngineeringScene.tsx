@@ -295,11 +295,11 @@ export default function EngineeringScene({
       }}
       className="
         relative isolate
-        h-[360px] w-full
-        sm:h-[450px]
-        md:h-[520px]
-        lg:h-[min(600px,65vh)]
-        xl:h-[min(680px,68vh)]
+        h-[320px] w-full
+        sm:h-[400px]
+        md:h-[460px]
+        lg:h-[min(500px,60vh)]
+        xl:h-[min(640px,66vh)]
       "
     >
       {/* Soft architectural background */}

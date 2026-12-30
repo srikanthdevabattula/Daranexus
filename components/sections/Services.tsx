@@ -78,13 +78,13 @@ function ServiceShowcase({
       className="
         relative scroll-mt-28
         border-t border-border
-        py-16 md:py-24
+        py-14 md:py-20 xl:py-24
       "
     >
       <div
         className="
           grid items-center gap-10
-          lg:grid-cols-2 lg:gap-20
+          lg:grid-cols-2 lg:gap-12 xl:gap-20
         "
       >
         {/* =================================
@@ -126,11 +126,12 @@ function ServiceShowcase({
           <div
             className="
               group relative isolate
-              aspect-[4/3]
+              aspect-[16/10] max-h-[400px]
               overflow-hidden
-              rounded-[28px]
+              rounded-[24px]
               bg-background-secondary
               shadow-[0_20px_60px_rgba(41,35,108,0.08)]
+              xl:aspect-[4/3] xl:max-h-none xl:rounded-[28px]
             "
           >
             {/* Parallax image layer */}
@@ -148,11 +149,7 @@ function ServiceShowcase({
                 src={service.image}
                 alt={service.imageAlt}
                 fill
-                sizes="
-                  (max-width: 1024px) 90vw,
-                  (max-width: 1440px) 45vw,
-                  600px
-                "
+                sizes="(max-width: 1024px) 90vw, (max-width: 1440px) 45vw, 600px"
                 className="
                   object-cover
                   transition-transform
@@ -371,7 +368,7 @@ function ServiceShowcase({
             <h3
               className="
                 mt-5 font-heading
-                text-[clamp(30px,3.2vw,46px)]
+                text-[clamp(26px,2.8vw,44px)]
                 font-extrabold
                 leading-[1.2]
                 tracking-[-0.04em]
@@ -543,7 +540,7 @@ export default function Services() {
       className="
         relative isolate overflow-hidden
         bg-background
-        py-24 md:py-32
+        py-20 md:py-24 xl:py-32
       "
     >
       {/* Background decoration */}
@@ -594,12 +591,13 @@ export default function Services() {
           }}
           className="
             relative isolate
-            min-h-[420px]
+            min-h-[380px]
             overflow-hidden
             rounded-[28px]
             bg-accent
-            sm:min-h-[460px]
-            lg:min-h-[540px]
+            sm:min-h-[420px]
+            lg:min-h-[clamp(380px,56vh,480px)]
+            xl:min-h-[540px]
             lg:rounded-[36px]
           "
         >
@@ -619,10 +617,7 @@ export default function Services() {
               alt="Indian software engineers collaborating in a modern glass office"
               fill
               preload
-              sizes="
-                (max-width: 768px) 100vw,
-                1200px
-              "
+              sizes="(max-width: 768px) 100vw, 1200px"
               className="object-cover object-[78%_28%]"
             />
           </motion.div>
@@ -655,13 +650,15 @@ export default function Services() {
           <div
             className="
               relative flex
-              min-h-[420px]
+              min-h-[380px]
               flex-col justify-end
-              p-7 text-white
-              sm:min-h-[460px]
-              sm:p-10
-              lg:min-h-[540px]
-              lg:p-14
+              p-6 text-white
+              sm:min-h-[420px]
+              sm:p-9
+              lg:min-h-[clamp(380px,56vh,480px)]
+              lg:p-11
+              xl:min-h-[540px]
+              xl:p-14
             "
           >
             <div
@@ -704,7 +701,7 @@ export default function Services() {
                 id="services-heading"
                 className="
                   mt-4 font-heading
-                  text-[clamp(32px,4vw,56px)]
+                  text-[clamp(28px,3.5vw,52px)]
                   font-extrabold
                   leading-[1.18]
                   tracking-[-0.04em]

@@ -143,9 +143,9 @@ export default function Hero() {
         engineering-grid relative
         flex min-h-screen flex-col
         overflow-hidden bg-background
-        px-6 pt-[108px] pb-6
-        md:pt-[116px]
-        lg:px-12 lg:pt-[120px]
+        px-6 pt-[104px] pb-6
+        md:pt-[112px]
+        lg:px-12 lg:pt-[108px] xl:pt-[120px]
       "
     >
       {/* Animated ambient glow */}
@@ -236,7 +236,7 @@ export default function Hero() {
             variants={headingVariants}
             className="
               mt-6 font-heading
-              text-[clamp(2.75rem,5vw,5rem)]
+              text-[clamp(2.4rem,4.3vw,4.75rem)]
               leading-[1.06] font-bold
               tracking-[-0.03em]
             "
@@ -405,9 +405,9 @@ export default function Hero() {
             ease: smoothEase,
           }}
           className="
-            relative flex h-[380px]
+            relative flex h-[340px]
             items-center justify-center
-            sm:h-[460px] lg:h-[clamp(460px,64vh,600px)]
+            sm:h-[420px] lg:h-[clamp(380px,58vh,540px)] xl:h-[clamp(460px,64vh,600px)]
           "
         >
           {/* Outer animated orbital ring */}

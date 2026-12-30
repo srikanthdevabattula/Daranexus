@@ -254,11 +254,11 @@ export default function WorkspaceScene() {
       aria-hidden="true"
       className="
         relative isolate w-full
-        h-[350px]
-        sm:h-[450px]
-        md:h-[520px]
-        lg:h-[580px]
-        xl:h-[650px]
+        h-[320px]
+        sm:h-[400px]
+        md:h-[450px]
+        lg:h-[min(480px,58vh)]
+        xl:h-[min(600px,64vh)]
       "
       onPointerMove={(event) => {
         if (
