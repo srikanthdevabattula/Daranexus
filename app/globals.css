@@ -1,26 +1,716 @@
+
 @import "tailwindcss";
 
+/* Global brand colors */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --background-secondary: #f4f7fc;
+  --foreground: #29236c;
+  --primary: #0069c8;
+  --primary-hover: #0055a3;
+  --accent: #29236c;
+  --text-secondary: #5a6578;
+  --border: #e2e7f2;
 }
 
+/* Tailwind theme configuration */
 @theme inline {
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 110px;
+  overflow-anchor: none;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: clip;
+  overflow-anchor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Heading typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-manrope), sans-serif;
+}
+
+/* Interactive elements */
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+/* Text selection */
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4f7fc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9aa5be;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0069c8;
+}
+
+/* Reusable engineering grid background */
+.engineering-grid {
+  background-image:
+    linear-gradient(
+      rgba(0, 105, 200, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 105, 200, 0.05) 1px,
+      transparent 1px
+    );
+  background-size: 50px 50px;
+}
+
+/* Reusable glass effect */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(41, 35, 108, 0.14);
+}
+
+/* Reusable gradient text */
+.gradient-text {
+  background: linear-gradient(
+    110deg,
+    #0069c8 0%,
+    #29236c 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  padding-bottom: 0.08em;
+}
+
+/* Accessibility: reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   BENTO GRID - DATA FLOW ANIMATION
+========================================== */
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+
+/* ==========================================
+   ACCOMPLISHMENTS - CINEMATIC BRAND THEME
+========================================== */
+
+.accomplishment-section {
+  background: linear-gradient(
+    135deg,
+    #29236c 0%,
+    #201b58 50%,
+    #06447e 100%
+  );
+}
+
+/* Engineering grid */
+
+.accomplishment-grid {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 50px 50px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 10%,
+    transparent 85%
+  );
+}
+
+/* Premium gradient typography */
+
+.accomplishment-number {
+  background: linear-gradient(
+    180deg,
+    #ffffff 10%,
+    #b7ddff 65%,
+    #76bfff 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  padding-bottom: 0.08em;
+}
+
+/* Animated ambient lighting */
+
+.accomplishment-glow {
+  animation:
+    accomplishment-glow-move
+    12s ease-in-out infinite alternate;
+}
+
+@keyframes accomplishment-glow-move {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: translate(-100px, 120px);
+    opacity: 1;
+  }
+}
+
+/* Subtle floating digital particles */
+
+.accomplishment-particle {
+  animation-name: accomplishment-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes accomplishment-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.15;
+  }
+
+  50% {
+    transform: translateY(-18px);
+    opacity: 0.7;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .accomplishment-glow,
+  .accomplishment-particle {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   CONTACT SECTION — PREMIUM LIGHT THEME
+========================================== */
+
+.contact-section {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f4f7fc 45%,
+    #edf4ff 100%
+  );
+
+  color: #29236c;
+}
+
+/* Engineering grid */
+
+.contact-grid {
+  background-image:
+    linear-gradient(
+      rgba(0, 105, 200, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 105, 200, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 50px 50px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 15%,
+    transparent 90%
+  );
+}
+
+/* Gradient heading */
+
+.contact-gradient-text {
+  background: linear-gradient(
+    100deg,
+    #29236c 0%,
+    #0069c8 60%,
+    #1685e8 100%
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Premium white form panel */
+
+.contact-glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+
+  border: 1px solid #e2e7f2;
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 25px 80px rgba(41, 35, 108, 0.07),
+    0 5px 20px rgba(0, 105, 200, 0.03);
+}
+
+/* Primary submit button */
+
+.contact-submit-button {
+  background: linear-gradient(
+    110deg,
+    #0069c8,
+    #1685e8
+  );
+
+  color: #ffffff;
+
+  border: 1px solid
+    rgba(0, 105, 200, 0.15);
+
+  box-shadow:
+    0 10px 30px rgba(0, 105, 200, 0.15);
+}
+
+.contact-submit-button:hover {
+  background: linear-gradient(
+    110deg,
+    #0055a3,
+    #0069c8
+  );
+
+  box-shadow:
+    0 15px 40px rgba(0, 105, 200, 0.22);
+}
+
+/* Subtle ambient lighting */
+
+.contact-ambient {
+  background: rgba(0, 105, 200, 0.06);
+
+  animation:
+    contact-ambient-float
+    14s ease-in-out infinite alternate;
+}
+
+.contact-ambient-secondary {
+  background: rgba(41, 35, 108, 0.045);
+
+  animation:
+    contact-ambient-float
+    18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes contact-ambient-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translate3d(60px, 40px, 0);
+    opacity: 1;
+  }
+}
+
+/* Location marker */
+
+.contact-map-pulse {
+  background: rgba(0, 105, 200, 0.15);
+
+  animation:
+    contact-location-pulse
+    3s ease-out infinite;
+}
+
+@keyframes contact-location-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Invalid form fields */
+
+.contact-glass-panel [aria-invalid="true"] {
+  border-color: #ef4444;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-ambient,
+  .contact-ambient-secondary,
+  .contact-map-pulse {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   CONTACT SECTION — LIGHT THEME COLOR FIX
+========================================== */
+
+.contact-section {
+  color: #29236c;
+}
+
+/* Heading and primary text colors */
+
+.contact-section h2,
+.contact-section h3,
+.contact-section h4 {
+  color: #29236c;
+}
+
+/* Override old white text */
+
+.contact-section .text-white,
+.contact-section .text-white\/85 {
+  color: #29236c;
+}
+
+/* Secondary text */
+
+.contact-section .text-white\/80,
+.contact-section .text-white\/70,
+.contact-section .text-white\/65,
+.contact-section .text-white\/60,
+.contact-section .text-white\/50 {
+  color: #5a6578;
+}
+
+.contact-section .text-white\/40 {
+  color: #8792a5;
+}
+
+/* Labels, links and icons */
+
+.contact-section .text-sky-100,
+.contact-section .text-sky-200,
+.contact-section .text-sky-300 {
+  color: #0069c8;
+}
+
+.contact-section .hover\:text-white:hover {
+  color: #0055a3;
+}
+
+/* Borders */
+
+.contact-section .border-white\/10,
+.contact-section .border-white\/15,
+.contact-section .border-white\/20 {
+  border-color: #e2e7f2;
+}
+
+.contact-section .divide-white\/10 > :not(:last-child) {
+  border-color: #e2e7f2;
+}
+
+/* Icon backgrounds */
+
+.contact-section .bg-white\/\[0\.06\],
+.contact-section .bg-white\/\[0\.07\],
+.contact-section .bg-white\/\[0\.08\] {
+  background-color: rgba(0, 105, 200, 0.06);
+}
+
+/* Dropdown options */
+
+.contact-section select option {
+  background-color: #ffffff;
+  color: #29236c;
+}
+
+/* Light map background */
+
+.contact-section .bg-\[\#1b2753\] {
+  background-color: #edf3fa;
+}
+
+/* Map illustration */
+
+.contact-section svg #contact-map-grid path {
+  stroke: #0069c8;
+}
+
+/* Validation errors */
+
+.contact-section .text-red-300 {
+  color: #dc2626;
+}
+
+/* Preserve gradient heading */
+
+.contact-section .contact-gradient-text {
+  background: linear-gradient(
+    100deg,
+    #29236c,
+    #0069c8,
+    #1685e8
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Preserve white submit button text */
+
+.contact-section .contact-submit-button,
+.contact-section .contact-submit-button span,
+.contact-section .contact-submit-button svg {
+  color: #ffffff;
+}
+
+.contact-section .contact-submit-button .bg-white\/15 {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Preserve white map marker icon */
+
+.contact-section .bg-\[\#0069c8\] svg {
+  color: #ffffff;
+}
+
+/* Map interaction button */
+
+.contact-section .bg-white\/10 {
+  background-color: rgba(0, 105, 200, 0.06);
+}
+
+.contact-section .hover\:bg-white\/20:hover {
+  background-color: rgba(0, 105, 200, 0.12);
+}
+
+
+/* ==========================================
+   FOOTER — PREMIUM ENGINEERING DESIGN
+========================================== */
+
+.footer-section {
+  background: linear-gradient(
+    160deg,
+    #ffffff 0%,
+    #f8fafd 40%,
+    #f0f5fc 100%
+  );
+}
+
+/* Engineering background grid */
+
+.footer-engineering-grid {
+  background-image:
+    linear-gradient(
+      rgba(0, 105, 200, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 105, 200, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 50px 50px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 30%,
+    black 100%
+  );
+}
+
+/* Animated ambient lighting */
+
+.footer-ambient {
+  animation:
+    footer-ambient-motion
+    16s ease-in-out infinite alternate;
+}
+
+@keyframes footer-ambient-motion {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translate3d(-80px, 40px, 0);
+    opacity: 1;
+  }
+}
+
+/* Animated engineering connections */
+
+.footer-data-flow {
+  animation:
+    footer-data-travel
+    12s linear infinite;
+}
+
+@keyframes footer-data-travel {
+  from {
+    stroke-dashoffset: 1412;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Oversized brand typography */
+
+.footer-brand-wrapper {
+  isolation: isolate;
+}
+
+.footer-brand-text {
+  font-family:
+    var(--font-manrope),
+    Arial,
+    sans-serif;
+
+  letter-spacing: -0.055em;
+
+  transition:
+    filter 0.5s ease;
+}
+
+.footer-brand-wrapper:hover
+.footer-brand-text {
+  filter: drop-shadow(
+    0 8px 18px rgba(0, 105, 200, 0.12)
+  );
+}
+
+/* Brand status indicator */
+
+.footer-status-dot {
+  animation:
+    footer-status-pulse
+    3s ease-in-out infinite;
+}
+
+@keyframes footer-status-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(0, 105, 200, 0.2);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 5px rgba(0, 105, 200, 0);
+  }
+}
+
+/* Keyboard accessibility */
+
+.footer-section a:focus-visible,
+.footer-section button:focus-visible {
+  outline: 2px solid #0069c8;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-ambient,
+  .footer-data-flow,
+  .footer-status-dot {
+    animation: none;
+  }
+
+  .footer-brand-text {
+    transition: none;
+  }
 }
